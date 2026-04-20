@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Austin</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+}
+
+/* Full screen name */
+#nameScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 60px;
+  font-weight: bold;
+  background: black;
+  z-index: 10;
+}
+
+/* Wishes floating */
+#wishes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: none;
+}
+
+.wish {
+  position: absolute;
+  bottom: -50px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Question screen */
+#question {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.yes { background: green; color: white; }
+.no { background: red; color: white; }
+</style>
+
+</head>
+<body>
+
+<div id="nameScreen">🎉 HAPPY BIRTHDAY AUSTIN 🎉</div>
+
+<div id="wishes"></div>
+
+<div id="question">
+  <h1>Do you like this surprise? 😄</h1>
+  <button class="yes" onclick="alert('❤️ Thank you Austin!')">Yes</button>
+  <button class="no" onclick="alert('😢 Try again!')">No</button>
+</div>
+
+<script>
+// After 3 sec → show wishes
+setTimeout(() => {
+  document.getElementById("nameScreen").style.display = "none";
+  document.getElementById("wishes").style.display = "block";
+  startWishes();
+}, 3000);
+
+// After 8 sec → show question
+setTimeout(() => {
+  document.getElementById("wishes").style.display = "none";
+  document.getElementById("question").style.display = "flex";
+}, 8000);
+
+// Wishes generator
+function startWishes() {
+  const wishes = [
+    "Happy Birthday 🎂",
+    "Have a great year 🎉",
+    "Stay blessed ❤️",
+    "Enjoy your day 😍",
+    "Keep smiling 😊",
+    "Best wishes ✨"
+  ];
+
+  setInterval(() => {
+    let wish = document.createElement("div");
+    wish.className = "wish";
+    wish.innerText = wishes[Math.floor(Math.random() * wishes.length)];
+    wish.style.left = Math.random() * 100 + "vw";
+    wish.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.getElementById("wishes").appendChild(wish);
+
+    setTimeout(() => wish.remove(), 6000);
+  }, 500);
+}
+</script>
+
+</body>
+</html>
